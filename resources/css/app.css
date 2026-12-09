@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+@source "../views";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-chapter: "Playfair Display", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-bg-main: #080808;
+  --color-bg-secondary: #111010;
+  --color-burgundy: #541522;
+  --color-wine: #351019;
+  --color-ivory: #EFE2CA;
+  --color-paper-shadow: #D2BF9F;
+  --color-gold: #C8AA78;
+  --color-ink: #2A201A;
+  --color-muted: #988D84;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #EFE2CA;
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #080808;
+    color: #EFE2CA;
+    overflow-x: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #351019;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #541522;
+}
+
+/* Subtle Film Grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+/* ========================================================
+   TERE LIYE-STYLE WEATHERED OLD-BOOK CLOTH & VINTAGE PAPER
+   ======================================================== */
+.oldbook-cloth {
+  background-color: #241618;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(200, 170, 120, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(8, 4, 5, 0.72) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(10, 5, 6, 0.65) 100%),
+    /* Fine woven book-cloth crosshatch */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 245, 230, 0.018) 0px,
+      rgba(255, 245, 230, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(155deg, #351b20 0%, #241417 48%, #150c0e 100%);
+}
+
+/* Authentic Old Book Aged Paper Texture */
+.oldbook-paper {
+  background-color: #EFE2CA;
+  background-image:
+    /* Warm aged tea-stained edge patina */
+    radial-gradient(ellipse at 50% 50%, rgba(252, 245, 232, 0.65) 45%, rgba(201, 176, 136, 0.42) 86%, rgba(168, 139, 98, 0.55) 100%),
+    /* Subtle paper fiber grain */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='pf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.34  0 0 0 0 0.22  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pf)'/%3E%3C/svg%3E"),
+    linear-gradient(165deg, #F3E8D4 0%, #EAD9BC 55%, #DFCAAB 100%);
+  color: #2A201A;
+}
+
+/* Soft Translucent Masking Tape Holding Polaroid */
+.polaroid-tape {
+  background: linear-gradient(180deg, rgba(236, 222, 194, 0.72) 0%, rgba(214, 194, 158, 0.58) 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(1px);
+}
+
+/* ========================================================
+   SOFT ORGANIC EDITORIAL PILL BUTTONS (Zero Boxy Borders)
+   ======================================================== */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 170, 120, 0.28);
+  background: rgba(24, 17, 18, 0.82);
+  color: #EFE2CA;
+  backdrop-filter: blur(8px);
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+.btn-editorial:hover:not(:disabled) {
+  border-color: rgba(200, 170, 120, 0.7);
+  background: rgba(53, 21, 28, 0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(84, 21, 34, 0.4);
+}
+
+.btn-editorial:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn-editorial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 170, 120, 0.55);
+  background: linear-gradient(135deg, #5c1927 0%, #3d111a 100%);
+  color: #F4EAD7;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 12px 34px rgba(84, 21, 34, 0.52),
+    inset 0 1px 0 rgba(255, 240, 214, 0.2);
+}
+
+.btn-editorial-primary:hover:not(:disabled) {
+  border-color: #DFC393;
+  background: linear-gradient(135deg, #6d1f30 0%, #4b1520 100%);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 16px 42px rgba(100, 28, 43, 0.62),
+    0 0 28px rgba(200, 170, 120, 0.25);
+}
+
+.btn-editorial-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================================================
+   3D NOVEL HARDCOVER SCENE
+   ======================================================== */
+.book-stage {
+  perspective: 2400px;
+}
+
+.book-3d-assembly {
+  position: relative;
+  width: 300px;
+  height: 480px;
+  transform-style: preserve-3d;
+  transform: rotateX(6deg) rotateY(-17deg);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .book-3d-assembly {
+    width: 375px;
+    height: 585px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .book-3d-assembly {
+    width: 395px;
+    height: 615px;
+  }
+}
+
+.book-back-board {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-24px);
+  border-radius: 3px 12px 12px 3px;
+  background: #170d0f;
+  box-shadow:
+    0 42px 95px rgba(0, 0, 0, 0.95),
+    0 16px 45px rgba(84, 21, 34, 0.28);
+}
+
+.book-page-block {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  right: 10px;
+  transform: translateZ(-2px);
+  transform-style: preserve-3d;
+  border-radius: 2px 8px 8px 2px;
+  box-shadow: inset 0 0 36px rgba(110, 82, 50, 0.28);
+}
+
+.book-inner-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 6, 7, 0.58) 0%, rgba(12, 6, 7, 0.14) 45%, transparent 80%);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.book-edge-right {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 10px;
+  width: 38px;
+  transform-origin: right center;
+  transform: translateZ(-2px) rotateY(90deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #EFE2CA 0px,
+    #EFE2CA 2px,
+    #c6b08c 3px,
+    #e2d0b2 4px
+  );
+  box-shadow: inset 0 0 18px rgba(42, 32, 26, 0.45);
+}
+
+.book-edge-bottom {
+  position: absolute;
+  left: 8px;
+  right: 10px;
+  bottom: 10px;
+  height: 38px;
+  transform-origin: bottom center;
+  transform: translateZ(-2px) rotateX(-90deg);
+  background: repeating-linear-gradient(
+    0deg,
+    #e6d5b8 0px,
+    #e6d5b8 2px,
+    #bca581 3px,
+    #dcc9aa 4px
+  );
+  box-shadow: inset 0 0 18px rgba(42, 32, 26, 0.45);
+}
+
+.book-spine-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 46px;
+  transform-origin: left center;
+  transform: translateZ(19px) rotateY(-90deg);
+  background: linear-gradient(90deg, #160c0e 0%, #33191e 50%, #1d1012 100%);
+  border-radius: 4px 0 0 4px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72);
+}
+
+.book-front-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  border-radius: 3px 12px 12px 3px;
+  box-shadow:
+    inset 6px 0 16px rgba(0, 0, 0, 0.58),
+    14px 20px 48px rgba(0, 0, 0, 0.8);
+  will-change: transform;
+}
+
+.book-cover-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 3px 12px 12px 3px;
+}
+
+.cover-hinge-groove {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  width: 4px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(200, 170, 120, 0.1), transparent);
+}
+
+.book-cover-inner {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  border-radius: 12px 3px 3px 12px;
+  background:
+    linear-gradient(270deg, rgba(28, 18, 12, 0.25) 0%, transparent 16%),
+    linear-gradient(155deg, #E8D9BE 0%, #DCC9A8 100%);
+  border: 1px solid rgba(180, 150, 108, 0.4);
+}
+
+.closed-ribbon-tail {
+  position: absolute;
+  bottom: -24px;
+  left: 42px;
+  width: 13px;
+  height: 34px;
+  transform: translateZ(0px);
+  background: linear-gradient(180deg, #541522 0%, #861e34 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* ========================================================
+   STPAGEFLIP FIXES & OLD-BOOK OPEN BINDING
+   ======================================================== */
+.stf__parent {
+  position: relative !important;
+  margin: 0 auto !important;
+}
+
+/* Fixes the .sft__wrapper typo inside StPageFlip's injected CSS */
+.stf__wrapper {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.open-book-binding {
+  position: relative;
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #2b181b 0%, #1a0d0f 100%);
+  border: 1px solid rgba(200, 170, 120, 0.32);
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(200, 170, 120, 0.2);
+}
+
+@media (min-width: 640px) {
+  .open-book-binding {
+    padding: 16px 22px;
+  }
+}
+
+.open-book-binding::before,
+.open-book-binding::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 7px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #C6B08C 0px,
+    #EFE2CA 1.5px,
+    #a89270 3px
+  );
+  opacity: 0.78;
+}
+
+.open-book-binding::before {
+  left: 8px;
+  border-radius: 3px 0 0 3px;
+}
+
+.open-book-binding::after {
+  right: 8px;
+  border-radius: 0 3px 3px 0;
+}
+
+.flipbook-wrapper {
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.72));
+}
+
+.book-page {
+  border: 1px solid rgba(170, 140, 100, 0.42);
+  overflow: hidden;
+  user-select: none;
+}
+
+.book-page.--left {
+  box-shadow:
+    inset -28px 0 42px -16px rgba(42, 32, 26, 0.38),
+    inset 6px 0 12px rgba(190, 165, 130, 0.55);
+}
+
+.book-page.--right {
+  box-shadow:
+    inset 28px 0 42px -16px rgba(42, 32, 26, 0.4),
+    inset -6px 0 12px rgba(190, 165, 130, 0.55);
+}
+
+.literary-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.3rem;
+  line-height: 0.8;
+  padding-top: 0.24rem;
+  padding-right: 0.52rem;
+  color: #541522;
+  font-weight: 700;
+}
+
+/* ========================================================
+   WAX SEAL & ENVELOPE STYLING
+   ======================================================== */
+.wax-seal-red {
+  background: radial-gradient(circle at 32% 28%, #9a2037 0%, #541522 54%, #2c0911 96%);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.6),
+    inset 0 2px 4px rgba(240, 231, 216, 0.28),
+    inset 0 -3px 6px rgba(15, 4, 7, 0.78);
+}
+
+.vintage-cream-paper {
+  background-color: #EFE2CA;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(185, 154, 101, 0.18), transparent 55%),
+    linear-gradient(165deg, #F5EBD8 0%, #EFE2CA 60%, #DFCAAB 100%);
+  color: #2A201A;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.88),
+    inset 0 0 36px rgba(165, 135, 95, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
